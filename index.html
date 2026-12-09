@@ -22,7 +22,8 @@ h1,h2,.price,.btn,.chip{font-family:Rubik,Inter,system-ui,sans-serif}
 header.band{padding-bottom:4px;padding-top:16px}
 .fix{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 4px 14px #0000000f}
 .fixin{max-width:1240px;margin:0 auto;padding:clamp(14px,2.2vw,24px) max(5vw,16px) 12px}
-.contact{margin:6px 0 0;font-size:16px}.contact a{color:inherit;font-weight:600;white-space:nowrap}
+.crow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:6px}.contact{margin:0;font-size:16px}
+.wa{display:inline-flex;align-items:center;gap:6px;background:#25d366;color:#fff;font:600 15px Inter,sans-serif;padding:7px 14px;min-height:38px;border-radius:999px;text-decoration:none;white-space:nowrap}.wa:hover{background:#1ebe5a}.wa:focus-visible{outline:3px solid var(--tag);outline-offset:2px}.contact a{color:inherit;font-weight:600;white-space:nowrap}
 .sub{margin:0}
 .top{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;justify-content:space-between}
 h1{font-size:clamp(20px,8vw,48px);line-height:1.05;margin:0;font-weight:700;white-space:nowrap}
@@ -82,7 +83,7 @@ input[type=text],input[type=number],select{font:16px Inter,sans-serif;padding:10
 <body>
 <div class="fix"><div class="fixin">
   <h1>Buscan nuevo dueño</h1>
-  <p class="contact">Para consultas o reservas, contactá a Pablo al <a href="tel:+5491122472686">11.2247.2686</a></p>
+  <div class="crow"><p class="contact">Para consultas o reservas, contactá a Pablo al <a href="tel:+5491122472686">11.2247.2686</a></p><a class="wa" href="https://wa.me/5491122472686?text=Hola%20Pablo%2C%20me%20interesa%20un%20art%C3%ADculo%20de%20tu%20venta%20por%20mudanza." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp</a></div>
 </div></div>
 <header class="band">
   <p class="sub" id="sum">Cosas de la casa a la venta.</p>
