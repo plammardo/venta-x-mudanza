@@ -51,7 +51,8 @@ h1{font-size:clamp(20px,8vw,48px);line-height:1.05;margin:0;font-weight:700;whit
 .price::before{content:"";position:absolute;left:8px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:var(--card)}
 .sold .ph img{filter:grayscale(1) contrast(.9);opacity:.6}
 .sold .price{background:#bdbdb8;text-decoration:line-through}
-.stamp{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-12deg);border:4px solid var(--red);color:var(--red);font:700 26px Rubik,sans-serif;letter-spacing:.04em;padding:4px 14px;border-radius:8px;background:#ffffffd0;pointer-events:none}
+.stamp{position:absolute;left:-15%;right:-15%;top:50%;transform:translateY(-50%) rotate(-14deg);background:var(--red);color:#fff;font:700 clamp(18px,5.5vw,24px) Rubik,sans-serif;text-align:center;padding:8px 0;box-shadow:0 3px 10px #0005;pointer-events:none;white-space:nowrap}
+.ph{overflow:hidden}
 .body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
 .name{font-weight:600;font-size:17px;line-height:1.3}
 .desc{color:var(--mut);font-size:15px}
@@ -61,7 +62,7 @@ h1{font-size:clamp(20px,8vw,48px);line-height:1.05;margin:0;font-weight:700;whit
 .own button{flex:1;min-height:44px;border-radius:9px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer}
 .msg{padding:40px 20px;text-align:center;color:var(--mut);border:2px dashed var(--line);border-radius:14px;margin-top:20px}
 .adm{display:none}body.admin .adm{display:revert}
-.note{font-size:17px;color:var(--ink);margin-top:40px}.note a{color:inherit;font-weight:600;white-space:nowrap}
+.foot{margin-top:32px}
 dialog{border:0;border-radius:16px;padding:0;width:min(520px,94vw);background:var(--bg);color:var(--ink);box-shadow:0 20px 60px #0006}
 dialog::backdrop{background:#000a}
 form.f{padding:22px;display:grid;gap:14px}
@@ -90,7 +91,7 @@ input[type=text],input[type=number],select{font:16px Inter,sans-serif;padding:10
   <div class="bar" id="bar"></div>
 </header>
 <main class="band" id="main"><div class="msg" id="msg">Cargando artículos…</div></main>
-<footer class="band"><p class="note">Para consultas o reservas, contactá a Pablo al <a href="tel:+5491122472686">11.2247.2686</a></p></footer>
+<footer class="band"><div class="crow foot"><p class="contact">Para consultas o reservas, contactá a Pablo al <a href="tel:+5491122472686">11.2247.2686</a></p><a class="wa" href="https://wa.me/5491122472686?text=Hola%20Pablo%2C%20me%20interesa%20un%20art%C3%ADculo%20de%20tu%20venta%20por%20mudanza." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp</a></div></footer>
 <dialog id="lb"><img id="lbi" alt=""><button class="btn" type="button" id="lbx">Cerrar</button></dialog>
 <script>
 {
@@ -119,7 +120,7 @@ function card(i){
   const s=sold(i),u=src(i);
   return `<article class="card ${s?'sold':''}">
   <div class="tagrow"><span class="price">${esc(fmt(i.precio))}</span></div>
-  <button class="ph" type="button" data-z="${esc(u)}" data-n="${esc(i.nombre)}" aria-label="Ver foto de ${esc(i.nombre)}">${u?`<img src="${esc(u)}" alt="${esc(i.nombre)}" loading="lazy">`:'<span class="none">Sin foto</span>'}${s?'<span class="stamp">VENDIDO</span>':''}</button>
+  <button class="ph" type="button" data-z="${esc(u)}" data-n="${esc(i.nombre)}" aria-label="Ver foto de ${esc(i.nombre)}">${u?`<img src="${esc(u)}" alt="${esc(i.nombre)}" loading="lazy">`:'<span class="none">Sin foto</span>'}${s?'<span class="stamp">Tengo nuevo dueño</span>':''}</button>
   <div class="body"><div class="name">${esc(i.nombre)}</div>${i.detalle?`<div class="desc">${esc(i.detalle)}</div>`:''}<div class="st">${s?'Vendido':'Disponible'}</div></div></article>`;
 }
 document.addEventListener('click',e=>{
