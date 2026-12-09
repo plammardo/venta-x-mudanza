@@ -2,7 +2,7 @@
   {
     "nro": 1,
     "nombre": "Lámpara marron",
-    "rubro": "Muebles",
+    "rubro": "Luminarias",
     "precio": 40000,
     "estado": "Disponible",
     "foto": "fotos/R_1.png"
@@ -25,7 +25,7 @@
   },
   {
     "nombre": "Mueble de baño",
-    "rubro": "Muebles",
+    "rubro": "Baño",
     "precio": 45000,
     "estado": "Disponible",
     "foto": "fotos/R_10.png"
