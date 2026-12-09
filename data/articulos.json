@@ -14,5 +14,13 @@
     "estado": "Disponible",
     "foto": "fotos/R_2.png",
     "detalle": "Madera de la buena"
+  },
+  {
+    "nombre": "Escritorio",
+    "rubro": "Muebles",
+    "precio": 70000,
+    "estado": "Disponible",
+    "foto": "fotos/R_7.png",
+    "detalle": "de Roble"
   }
 ]
