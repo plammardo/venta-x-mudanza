@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Venta Rincón</title>
+<title>Buscan nuevo dueño</title>
 <meta name="claude:search" content="Página de venta de artículos de una casa, tipo venta de garage, ordenados por rubro como Vajilla o Jardín. Cada artículo tiene foto, precio y una etiqueta de estado Disponible o Vendido. Los visitantes miran las fotos, filtran por rubro y ven qué sigue disponible.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
@@ -40,7 +40,8 @@ h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0;font-weight:700;text
 .ph{position:relative;aspect-ratio:4/3;background:var(--line);border:0;padding:0;cursor:zoom-in;display:block;width:100%}
 .ph img{width:100%;height:100%;object-fit:cover;display:block}
 .ph .none{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut);font-size:14px}
-.price{position:absolute;top:12px;right:12px;background:var(--tag);color:var(--tagink);font-weight:700;font-size:19px;padding:6px 12px 6px 22px;border-radius:4px 8px 8px 4px;white-space:nowrap;clip-path:polygon(12px 0,100% 0,100% 100%,12px 100%,0 50%);box-shadow:0 2px 6px #0003;transform:rotate(3deg)}
+.tagrow{display:flex;justify-content:flex-end;padding:12px 12px 10px}
+.price{position:relative;background:var(--tag);color:var(--tagink);font-weight:700;font-size:19px;padding:6px 12px 6px 22px;border-radius:4px 8px 8px 4px;white-space:nowrap;clip-path:polygon(12px 0,100% 0,100% 100%,12px 100%,0 50%);box-shadow:0 2px 6px #0003;transform:rotate(2deg)}
 .price::before{content:"";position:absolute;left:8px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:var(--card)}
 .sold .ph img{filter:grayscale(1) contrast(.9);opacity:.6}
 .sold .price{background:#bdbdb8;text-decoration:line-through}
@@ -54,7 +55,7 @@ h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0;font-weight:700;text
 .own button{flex:1;min-height:44px;border-radius:9px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer}
 .msg{padding:40px 20px;text-align:center;color:var(--mut);border:2px dashed var(--line);border-radius:14px;margin-top:20px}
 .adm{display:none}body.admin .adm{display:revert}
-.note{font-size:13px;color:var(--mut);margin-top:40px}
+.note{font-size:17px;color:var(--ink);margin-top:40px}.note a{color:inherit;font-weight:600;white-space:nowrap}
 dialog{border:0;border-radius:16px;padding:0;width:min(520px,94vw);background:var(--bg);color:var(--ink);box-shadow:0 20px 60px #0006}
 dialog::backdrop{background:#000a}
 form.f{padding:22px;display:grid;gap:14px}
@@ -76,13 +77,13 @@ input[type=text],input[type=number],select{font:16px Inter,sans-serif;padding:10
 <body>
 <header class="band">
   <div class="top"><div>
-    <h1>Venta Rincón</h1>
-    <p class="sub" id="sum">Cosas de la casa que buscan nuevo dueño.</p>
+    <h1>Buscan nuevo dueño</h1>
+    <p class="sub" id="sum">Cosas de la casa a la venta.</p>
   </div></div>
   <div class="bar" id="bar"></div>
 </header>
 <main class="band" id="main"><div class="msg" id="msg">Cargando artículos…</div></main>
-<footer class="band"><p class="note">Para consultas o reservas, escribí a quien te pasó este enlace.</p></footer>
+<footer class="band"><p class="note">Para consultas o reservas, contactá a Pablo al <a href="tel:+5491122472686">11.2247.2686</a></p></footer>
 <dialog id="lb"><img id="lbi" alt=""><button class="btn" type="button" id="lbx">Cerrar</button></dialog>
 <script>
 {
@@ -98,7 +99,7 @@ function cats(){const s=[...new Set(items.map(i=>i.rubro).filter(Boolean))];retu
 function render(){
   const cs=cats();if(cat!=='Todos'&&!cs.includes(cat))cat='Todos';
   const av=items.filter(i=>!sold(i)).length;
-  $('#sum').textContent=items.length?`${items.length} artículos · ${av} disponibles`:'Cosas de la casa que buscan nuevo dueño.';
+  $('#sum').textContent=items.length?`${items.length} ${items.length===1?'artículo':'artículos'} · ${av} ${av===1?'disponible':'disponibles'}`:'Cosas de la casa a la venta.';
   const cnt=c=>items.filter(i=>(c==='Todos'||i.rubro===c)&&(!onlyAv||!sold(i))).length;
   $('#bar').innerHTML=items.length?['Todos',...cs].map(c=>`<button class="chip" type="button" data-c="${esc(c)}" aria-pressed="${c===cat}">${esc(c)}<span class="n">${cnt(c)}</span></button>`).join('')+`<label class="tog"><input type="checkbox" id="only" ${onlyAv?'checked':''}> Solo disponibles</label>`:'';
   const show=items.filter(i=>(cat==='Todos'||i.rubro===cat)&&(!onlyAv||!sold(i)));
@@ -110,8 +111,8 @@ function render(){
 function card(i){
   const s=sold(i),u=src(i);
   return `<article class="card ${s?'sold':''}">
+  <div class="tagrow"><span class="price">${esc(fmt(i.precio))}</span></div>
   <button class="ph" type="button" data-z="${esc(u)}" data-n="${esc(i.nombre)}" aria-label="Ver foto de ${esc(i.nombre)}">${u?`<img src="${esc(u)}" alt="${esc(i.nombre)}" loading="lazy">`:'<span class="none">Sin foto</span>'}${s?'<span class="stamp">VENDIDO</span>':''}</button>
-  <span class="price">${esc(fmt(i.precio))}</span>
   <div class="body"><div class="name">${esc(i.nombre)}</div>${i.detalle?`<div class="desc">${esc(i.detalle)}</div>`:''}<div class="st">${s?'Vendido':'Disponible'}</div></div></article>`;
 }
 document.addEventListener('click',e=>{
