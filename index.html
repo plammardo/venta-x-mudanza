@@ -119,7 +119,7 @@ function render(){
 function card(i){
   const s=sold(i),u=src(i);
   return `<article class="card ${s?'sold':''}">
-  <div class="tagrow"><span class="nro">Nº ${esc(i.nro||i.k+1)}</span><span class="price">${esc(fmt(i.precio))}</span></div>
+  <div class="tagrow"><span class="nro">Nº ${esc(i.n)}</span><span class="price">${esc(fmt(i.precio))}</span></div>
   <button class="ph" type="button" data-z="${esc(u)}" data-n="${esc(i.nombre)}" aria-label="Ver foto de ${esc(i.nombre)}">${u?`<img src="${esc(u)}" alt="${esc(i.nombre)}" loading="lazy">`:'<span class="none">Sin foto</span>'}${s?'<span class="stamp">Tengo nuevo dueño</span>':''}</button>
   <div class="body"><div class="name">${esc(i.nombre)}</div>${i.detalle?`<div class="desc">${esc(i.detalle)}</div>`:''}<div class="st">${s?'Vendido':'Disponible'}</div></div></article>`;
 }
@@ -131,7 +131,7 @@ document.addEventListener('change',e=>{if(e.target.id==='only'){onlyAv=e.target.
 $('#lbx').onclick=()=>$('#lb').close();
 $('#lb').addEventListener('click',e=>{if(e.target.id==='lb')$('#lb').close()});
 fetch('data/articulos.json?v='+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
-  items=(Array.isArray(d)?d:[]).map((i,k)=>({...(i||{}),k})).filter(i=>i.nombre).sort((a,b)=>sold(a)-sold(b)||b.k-a.k);render();
+  items=(Array.isArray(d)?d:[]).map((i,k)=>({...(i||{}),k})).filter(i=>i.nombre).map(i=>({...i,n:Number(i.nro)||i.k+1})).sort((a,b)=>a.n-b.n||a.k-b.k);render();
 }).catch(()=>{$('#main').innerHTML='<div class="msg">No se pudieron cargar los artículos. Probá recargar la página.</div>'});
 }
 </script>
