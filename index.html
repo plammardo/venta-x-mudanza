@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Venta Rincón</title>
+<meta name="claude:search" content="Página de venta de artículos de una casa, tipo venta de garage, ordenados por rubro como Vajilla o Jardín. Cada artículo tiene foto, precio y una etiqueta de estado Disponible o Vendido. Los visitantes miran las fotos, filtran por rubro y ven qué sigue disponible.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: amable, directa, de barrio; una venta de garage ordenada.
+   IDEA: la mesa de la venta, cada artículo con su etiqueta de precio colgada.
+   PICTURE: la grilla de fotos con etiquetas amarillas; lo vendido lleva un sello rojo.
+   COLOUR and TYPE: blanco, tinta casi negra, amarillo etiqueta, rojo sello; Rubik + Inter.
+   LAYOUT: título modesto, filtros por rubro, grilla de tarjetas que fluye a una columna en el teléfono. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141414);--ink:light-dark(#151515,#f2f2f0);--mut:light-dark(#5d5d5a,#a9a9a4);--line:light-dark(#e6e6e2,#2c2c2a);--card:light-dark(#fafaf8,#1d1d1c);--tag:#ffd23f;--tagink:#1b1600;--red:#d62839;--ok:light-dark(#1d7a46,#5fd08f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.price,.btn,.chip{font-family:Rubik,Inter,system-ui,sans-serif}
+.band{padding:clamp(20px,3vw,40px) max(5vw,16px);max-width:1240px;margin:0 auto}
+header.band{padding-bottom:8px}
+.top{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;justify-content:space-between}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0;font-weight:700;text-wrap:balance}
+.sub{color:var(--mut);margin:6px 0 0}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;align-items:center}
+.chip{border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:8px 16px;min-height:44px;font-size:15px;font-weight:500;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip .n{opacity:.6;margin-left:6px}
+.tog{display:flex;align-items:center;gap:8px;margin-left:auto;font-size:15px;color:var(--mut);min-height:44px;cursor:pointer}
+.tog input{width:20px;height:20px;accent-color:var(--ink)}
+.btn{border:0;border-radius:10px;padding:10px 18px;min-height:44px;font-size:16px;font-weight:500;cursor:pointer;background:var(--ink);color:var(--bg)}
+.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.danger{background:var(--red);color:#fff}
+.btn:focus-visible,.chip:focus-visible,input:focus-visible,select:focus-visible,.card button:focus-visible{outline:3px solid var(--tag);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:22px}
+.sec h2{font-size:24px;margin:28px 0 14px;display:flex;gap:10px;align-items:baseline}
+.sec h2 small{font:400 15px Inter,sans-serif;color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.ph{position:relative;aspect-ratio:4/3;background:var(--line);border:0;padding:0;cursor:zoom-in;display:block;width:100%}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph .none{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut);font-size:14px}
+.price{position:absolute;top:12px;right:12px;background:var(--tag);color:var(--tagink);font-weight:700;font-size:19px;padding:6px 12px 6px 22px;border-radius:4px 8px 8px 4px;white-space:nowrap;clip-path:polygon(12px 0,100% 0,100% 100%,12px 100%,0 50%);box-shadow:0 2px 6px #0003;transform:rotate(3deg)}
+.price::before{content:"";position:absolute;left:8px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:var(--card)}
+.sold .ph img{filter:grayscale(1) contrast(.9);opacity:.6}
+.sold .price{background:#bdbdb8;text-decoration:line-through}
+.stamp{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-12deg);border:4px solid var(--red);color:var(--red);font:700 26px Rubik,sans-serif;letter-spacing:.04em;padding:4px 14px;border-radius:8px;background:#ffffffd0;pointer-events:none}
+.body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
+.name{font-weight:600;font-size:17px;line-height:1.3}
+.desc{color:var(--mut);font-size:15px}
+.st{font-size:14px;font-weight:600;color:var(--ok)}
+.sold .st{color:var(--red)}
+.own{display:flex;gap:8px;margin-top:auto;padding-top:10px}
+.own button{flex:1;min-height:44px;border-radius:9px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer}
+.msg{padding:40px 20px;text-align:center;color:var(--mut);border:2px dashed var(--line);border-radius:14px;margin-top:20px}
+.adm{display:none}body.admin .adm{display:revert}
+.note{font-size:13px;color:var(--mut);margin-top:40px}
+dialog{border:0;border-radius:16px;padding:0;width:min(520px,94vw);background:var(--bg);color:var(--ink);box-shadow:0 20px 60px #0006}
+dialog::backdrop{background:#000a}
+form.f{padding:22px;display:grid;gap:14px}
+form.f h2{margin:0;font-size:24px}
+label.l{display:grid;gap:6px;font-weight:600;font-size:15px}
+input[type=text],input[type=number],select{font:16px Inter,sans-serif;padding:10px 12px;min-height:44px;border-radius:9px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);width:100%}
+.prev{aspect-ratio:4/3;border-radius:10px;background:var(--line) center/cover no-repeat;display:grid;place-items:center;color:var(--mut);font-size:14px;cursor:pointer;border:2px dashed var(--line)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.seg{display:flex;gap:8px}.seg label{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border:1.5px solid var(--line);border-radius:9px;cursor:pointer;font-weight:600}
+.seg input{accent-color:var(--ink)}
+.acts{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.err{color:var(--red);font-size:14px;min-height:1em;margin:0}
+#lb{width:min(1000px,96vw);background:#000}#lb img{display:block;width:100%;max-height:86vh;object-fit:contain}
+#lb button{position:absolute;top:10px;right:10px}
+@media(max-width:600px){.tog{margin-left:0;width:100%}.row2{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:no-preference){.card{transition:transform .2s}.card:hover{transform:translateY(-2px)}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="top"><div>
+    <h1>Venta Rincón</h1>
+    <p class="sub" id="sum">Cosas de la casa que buscan nuevo dueño.</p>
+  </div></div>
+  <div class="bar" id="bar"></div>
+</header>
+<main class="band" id="main"><div class="msg" id="msg">Cargando artículos…</div></main>
+<footer class="band"><p class="note">Para consultas o reservas, escribí a quien te pasó este enlace.</p></footer>
+<dialog id="lb"><img id="lbi" alt=""><button class="btn" type="button" id="lbx">Cerrar</button></dialog>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DEF=['Vajilla','Jardín','Muebles','Electrodomésticos','Decoración','Herramientas','Ropa de cama','Otros'];
+const fmt=n=>'$ '+Number(n||0).toLocaleString('es-AR');
+let items=[],cat='Todos',onlyAv=false;
+try{onlyAv=localStorage.getItem('va_only')==='1'}catch(e){}
+const sold=i=>String(i.estado||'').toLowerCase()==='vendido';
+const src=i=>{const f=String(i.foto||'').replace(/^\/+/,'');return f&&!/^[a-z]+:/i.test(f)?f.split('/').map(encodeURIComponent).join('/'):(/^https:\/\//.test(f)?f:'')};
+function cats(){const s=[...new Set(items.map(i=>i.rubro).filter(Boolean))];return s.sort((a,b)=>{const ia=DEF.indexOf(a),ib=DEF.indexOf(b);return (ia<0?99:ia)-(ib<0?99:ib)||a.localeCompare(b,'es')})}
+function render(){
+  const cs=cats();if(cat!=='Todos'&&!cs.includes(cat))cat='Todos';
+  const av=items.filter(i=>!sold(i)).length;
+  $('#sum').textContent=items.length?`${items.length} artículos · ${av} disponibles`:'Cosas de la casa que buscan nuevo dueño.';
+  const cnt=c=>items.filter(i=>(c==='Todos'||i.rubro===c)&&(!onlyAv||!sold(i))).length;
+  $('#bar').innerHTML=items.length?['Todos',...cs].map(c=>`<button class="chip" type="button" data-c="${esc(c)}" aria-pressed="${c===cat}">${esc(c)}<span class="n">${cnt(c)}</span></button>`).join('')+`<label class="tog"><input type="checkbox" id="only" ${onlyAv?'checked':''}> Solo disponibles</label>`:'';
+  const show=items.filter(i=>(cat==='Todos'||i.rubro===cat)&&(!onlyAv||!sold(i)));
+  if(!items.length){$('#main').innerHTML='<div class="msg">Todavía no hay artículos publicados.</div>';return}
+  if(!show.length){$('#main').innerHTML='<div class="msg">No hay artículos para este filtro.</div>';return}
+  const groups=(cat==='Todos'?cs:[cat]).map(c=>[c,show.filter(i=>i.rubro===c)]).filter(g=>g[1].length);
+  $('#main').innerHTML=groups.map(([c,l])=>`<section class="sec"><h2>${esc(c)} <small>${l.length}</small></h2><div class="grid">${l.map(card).join('')}</div></section>`).join('');
+}
+function card(i){
+  const s=sold(i),u=src(i);
+  return `<article class="card ${s?'sold':''}">
+  <button class="ph" type="button" data-z="${esc(u)}" data-n="${esc(i.nombre)}" aria-label="Ver foto de ${esc(i.nombre)}">${u?`<img src="${esc(u)}" alt="${esc(i.nombre)}" loading="lazy">`:'<span class="none">Sin foto</span>'}${s?'<span class="stamp">VENDIDO</span>':''}</button>
+  <span class="price">${esc(fmt(i.precio))}</span>
+  <div class="body"><div class="name">${esc(i.nombre)}</div>${i.detalle?`<div class="desc">${esc(i.detalle)}</div>`:''}<div class="st">${s?'Vendido':'Disponible'}</div></div></article>`;
+}
+document.addEventListener('click',e=>{
+  const c=e.target.closest('[data-c]');if(c){cat=c.dataset.c;render();return}
+  const z=e.target.closest('[data-z]');if(z&&z.dataset.z){$('#lbi').src=z.dataset.z;$('#lbi').alt=z.dataset.n||'';$('#lb').showModal()}
+});
+document.addEventListener('change',e=>{if(e.target.id==='only'){onlyAv=e.target.checked;try{localStorage.setItem('va_only',onlyAv?'1':'0')}catch(_){}render()}});
+$('#lbx').onclick=()=>$('#lb').close();
+$('#lb').addEventListener('click',e=>{if(e.target.id==='lb')$('#lb').close()});
+fetch('data/articulos.json?v='+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+  items=(Array.isArray(d)?d:[]).filter(i=>i&&i.nombre).map((i,k)=>({...i,k})).sort((a,b)=>sold(a)-sold(b)||b.k-a.k);render();
+}).catch(()=>{$('#main').innerHTML='<div class="msg">No se pudieron cargar los artículos. Probá recargar la página.</div>'});
+}
+</script>
+</body>
+</html>

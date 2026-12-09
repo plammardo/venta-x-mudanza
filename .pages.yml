@@ -1,0 +1,37 @@
+media:
+  input: fotos
+  output: fotos
+content:
+  - name: articulos
+    label: Artículos en venta
+    type: file
+    path: data/articulos.json
+    list: true
+    fields:
+      - name: nombre
+        label: Nombre
+        type: string
+        required: true
+      - name: rubro
+        label: Rubro
+        type: select
+        required: true
+        options:
+          values: [Vajilla, Jardín, Muebles, Electrodomésticos, Decoración, Herramientas, Ropa de cama, Otros]
+      - name: precio
+        label: Precio ($)
+        type: number
+        required: true
+      - name: estado
+        label: Estado
+        type: select
+        required: true
+        default: Disponible
+        options:
+          values: [Disponible, Vendido]
+      - name: foto
+        label: Foto
+        type: image
+      - name: detalle
+        label: Detalle (opcional)
+        type: string
