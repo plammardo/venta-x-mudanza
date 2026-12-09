@@ -19,7 +19,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,.price,.btn,.chip{font-family:Rubik,Inter,system-ui,sans-serif}
 .band{padding:clamp(20px,3vw,40px) max(5vw,16px);max-width:1240px;margin:0 auto}
-header.band{padding-bottom:8px}
+header.band{padding-bottom:4px;padding-top:16px}
 .fix{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 4px 14px #0000000f}
 .fixin{max-width:1240px;margin:0 auto;padding:clamp(14px,2.2vw,24px) max(5vw,16px) 12px}
 .contact{margin:6px 0 0;font-size:16px}.contact a{color:inherit;font-weight:600;white-space:nowrap}
@@ -27,17 +27,18 @@ header.band{padding-bottom:8px}
 .top{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;justify-content:space-between}
 h1{font-size:clamp(20px,8vw,48px);line-height:1.05;margin:0;font-weight:700;white-space:nowrap}
 .sub{color:var(--mut);margin:6px 0 0}
-.bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;align-items:center}
-.chip{border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:8px 16px;min-height:44px;font-size:15px;font-weight:500;cursor:pointer}
+.bar{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;align-items:center}
+.chip{border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:5px 12px;min-height:36px;font-size:14px;font-weight:500;cursor:pointer}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .chip .n{opacity:.6;margin-left:6px}
-.tog{display:flex;align-items:center;gap:8px;margin-left:auto;font-size:15px;color:var(--mut);min-height:44px;cursor:pointer}
+.tog{display:flex;align-items:center;gap:8px;margin-left:auto;font-size:15px;color:var(--mut);min-height:36px;cursor:pointer}
 .tog input{width:20px;height:20px;accent-color:var(--ink)}
 .btn{border:0;border-radius:10px;padding:10px 18px;min-height:44px;font-size:16px;font-weight:500;cursor:pointer;background:var(--ink);color:var(--bg)}
 .btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
 .btn.danger{background:var(--red);color:#fff}
 .btn:focus-visible,.chip:focus-visible,input:focus-visible,select:focus-visible,.card button:focus-visible{outline:3px solid var(--tag);outline-offset:2px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:22px}
+#main.band{padding-top:6px}.sec:first-child h2{margin-top:10px}
 .sec h2{font-size:24px;margin:28px 0 14px;display:flex;gap:10px;align-items:baseline}
 .sec h2 small{font:400 15px Inter,sans-serif;color:var(--mut)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;position:relative}
