@@ -20,6 +20,10 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-
 h1,h2,.price,.btn,.chip{font-family:Rubik,Inter,system-ui,sans-serif}
 .band{padding:clamp(20px,3vw,40px) max(5vw,16px);max-width:1240px;margin:0 auto}
 header.band{padding-bottom:8px}
+.fix{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 4px 14px #0000000f}
+.fixin{max-width:1240px;margin:0 auto;padding:clamp(14px,2.2vw,24px) max(5vw,16px) 12px}
+.contact{margin:6px 0 0;font-size:16px}.contact a{color:inherit;font-weight:600;white-space:nowrap}
+.sub{margin:0}
 .top{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;justify-content:space-between}
 h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0;font-weight:700;text-wrap:balance}
 .sub{color:var(--mut);margin:6px 0 0}
@@ -75,11 +79,12 @@ input[type=text],input[type=number],select{font:16px Inter,sans-serif;padding:10
 </style>
 </head>
 <body>
+<div class="fix"><div class="fixin">
+  <h1>Buscan nuevo dueño</h1>
+  <p class="contact">Para consultas o reservas, contactá a Pablo al <a href="tel:+5491122472686">11.2247.2686</a></p>
+</div></div>
 <header class="band">
-  <div class="top"><div>
-    <h1>Buscan nuevo dueño</h1>
-    <p class="sub" id="sum">Cosas de la casa a la venta.</p>
-  </div></div>
+  <p class="sub" id="sum">Cosas de la casa a la venta.</p>
   <div class="bar" id="bar"></div>
 </header>
 <main class="band" id="main"><div class="msg" id="msg">Cargando artículos…</div></main>
@@ -92,7 +97,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const DEF=['Vajilla','Jardín','Muebles','Electrodomésticos','Decoración','Herramientas','Ropa de cama','Otros'];
 const fmt=n=>'$ '+Number(n||0).toLocaleString('es-AR');
 let items=[],cat='Todos',onlyAv=false;
-try{onlyAv=localStorage.getItem('va_only')==='1'}catch(e){}
+onlyAv=true;try{onlyAv=localStorage.getItem('va_only2')!=='0'}catch(e){}
 const sold=i=>String(i.estado||'').toLowerCase()==='vendido';
 const src=i=>{const f=String(i.foto||'').replace(/^\/+/,'');return f&&!/^[a-z]+:/i.test(f)?f.split('/').map(encodeURIComponent).join('/'):(/^https:\/\//.test(f)?f:'')};
 function cats(){const s=[...new Set(items.map(i=>i.rubro).filter(Boolean))];return s.sort((a,b)=>{const ia=DEF.indexOf(a),ib=DEF.indexOf(b);return (ia<0?99:ia)-(ib<0?99:ib)||a.localeCompare(b,'es')})}
@@ -119,7 +124,7 @@ document.addEventListener('click',e=>{
   const c=e.target.closest('[data-c]');if(c){cat=c.dataset.c;render();return}
   const z=e.target.closest('[data-z]');if(z&&z.dataset.z){$('#lbi').src=z.dataset.z;$('#lbi').alt=z.dataset.n||'';$('#lb').showModal()}
 });
-document.addEventListener('change',e=>{if(e.target.id==='only'){onlyAv=e.target.checked;try{localStorage.setItem('va_only',onlyAv?'1':'0')}catch(_){}render()}});
+document.addEventListener('change',e=>{if(e.target.id==='only'){onlyAv=e.target.checked;try{localStorage.setItem('va_only2',onlyAv?'1':'0')}catch(_){}render()}});
 $('#lbx').onclick=()=>$('#lb').close();
 $('#lb').addEventListener('click',e=>{if(e.target.id==='lb')$('#lb').close()});
 fetch('data/articulos.json?v='+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
