@@ -8,6 +8,10 @@ content:
     path: data/articulos.json
     list: true
     fields:
+      - name: nro
+        label: Nº de artículo
+        type: number
+        description: Opcional. Si lo dejás vacío se numera solo según el orden de carga. No borres artículos vendidos (marcalos Vendido) para que los números no cambien.
       - name: nombre
         label: Nombre
         type: string

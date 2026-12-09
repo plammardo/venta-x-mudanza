@@ -46,7 +46,7 @@ h1{font-size:clamp(20px,8vw,48px);line-height:1.05;margin:0;font-weight:700;whit
 .ph{position:relative;aspect-ratio:4/3;background:var(--line);border:0;padding:0;cursor:zoom-in;display:block;width:100%}
 .ph img{width:100%;height:100%;object-fit:cover;display:block}
 .ph .none{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut);font-size:14px}
-.tagrow{display:flex;justify-content:flex-end;padding:12px 12px 10px}
+.tagrow{display:flex;justify-content:flex-end;align-items:center;gap:12px;padding:12px 12px 10px}.nro{font:600 13px Inter,sans-serif;color:var(--mut);white-space:nowrap}
 .price{position:relative;background:var(--tag);color:var(--tagink);font-weight:700;font-size:19px;padding:6px 12px 6px 22px;border-radius:4px 8px 8px 4px;white-space:nowrap;clip-path:polygon(12px 0,100% 0,100% 100%,12px 100%,0 50%);box-shadow:0 2px 6px #0003;transform:rotate(2deg)}
 .price::before{content:"";position:absolute;left:8px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:var(--card)}
 .sold .ph img{filter:grayscale(1) contrast(.9);opacity:.6}
@@ -119,7 +119,7 @@ function render(){
 function card(i){
   const s=sold(i),u=src(i);
   return `<article class="card ${s?'sold':''}">
-  <div class="tagrow"><span class="price">${esc(fmt(i.precio))}</span></div>
+  <div class="tagrow"><span class="nro">Nº ${esc(i.nro||i.k+1)}</span><span class="price">${esc(fmt(i.precio))}</span></div>
   <button class="ph" type="button" data-z="${esc(u)}" data-n="${esc(i.nombre)}" aria-label="Ver foto de ${esc(i.nombre)}">${u?`<img src="${esc(u)}" alt="${esc(i.nombre)}" loading="lazy">`:'<span class="none">Sin foto</span>'}${s?'<span class="stamp">Tengo nuevo dueño</span>':''}</button>
   <div class="body"><div class="name">${esc(i.nombre)}</div>${i.detalle?`<div class="desc">${esc(i.detalle)}</div>`:''}<div class="st">${s?'Vendido':'Disponible'}</div></div></article>`;
 }
@@ -131,7 +131,7 @@ document.addEventListener('change',e=>{if(e.target.id==='only'){onlyAv=e.target.
 $('#lbx').onclick=()=>$('#lb').close();
 $('#lb').addEventListener('click',e=>{if(e.target.id==='lb')$('#lb').close()});
 fetch('data/articulos.json?v='+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
-  items=(Array.isArray(d)?d:[]).filter(i=>i&&i.nombre).map((i,k)=>({...i,k})).sort((a,b)=>sold(a)-sold(b)||b.k-a.k);render();
+  items=(Array.isArray(d)?d:[]).map((i,k)=>({...(i||{}),k})).filter(i=>i.nombre).sort((a,b)=>sold(a)-sold(b)||b.k-a.k);render();
 }).catch(()=>{$('#main').innerHTML='<div class="msg">No se pudieron cargar los artículos. Probá recargar la página.</div>'});
 }
 </script>
