@@ -1,1 +1,9 @@
-[]
+[
+  {
+    "nombre": "Lámpara marron",
+    "rubro": "Muebles",
+    "precio": 40000,
+    "estado": "Disponible",
+    "foto": "fotos/R_1.png"
+  }
+]
