@@ -22,5 +22,12 @@
     "estado": "Disponible",
     "foto": "fotos/R_7.png",
     "detalle": "de Roble"
+  },
+  {
+    "nombre": "Mueble de baño",
+    "rubro": "Muebles",
+    "precio": 45000,
+    "estado": "Disponible",
+    "foto": "fotos/R_10.png"
   }
 ]
