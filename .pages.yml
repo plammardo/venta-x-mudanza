@@ -21,7 +21,7 @@ content:
         type: select
         required: true
         options:
-          values: [Vajilla, Jardín, Muebles, Electrodomésticos, Decoración, Herramientas, Ropa de cama, Otros]
+          values: [Vajilla, Jardín, Muebles, Luminarias, Baño, Electrodomésticos, Decoración, Herramientas, Ropa de cama, Otros]
       - name: precio
         label: Precio ($)
         type: number

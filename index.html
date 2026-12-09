@@ -97,7 +97,7 @@ input[type=text],input[type=number],select{font:16px Inter,sans-serif;padding:10
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const DEF=['Vajilla','Jardín','Muebles','Electrodomésticos','Decoración','Herramientas','Ropa de cama','Otros'];
+const DEF=['Vajilla','Jardín','Muebles','Luminarias','Baño','Electrodomésticos','Decoración','Herramientas','Ropa de cama','Otros'];
 const fmt=n=>'$ '+Number(n||0).toLocaleString('es-AR');
 let items=[],cat='Todos',onlyAv=false;
 onlyAv=true;try{onlyAv=localStorage.getItem('va_only2')!=='0'}catch(e){}
