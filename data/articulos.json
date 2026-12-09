@@ -1,10 +1,18 @@
 [
   {
+    "nro": 1,
     "nombre": "Lámpara marron",
     "rubro": "Muebles",
     "precio": 40000,
     "estado": "Disponible",
-    "foto": "fotos/R_1.png",
-    "nro": 1
+    "foto": "fotos/R_1.png"
+  },
+  {
+    "nombre": "Juego de Mesa y Sillas",
+    "rubro": "Muebles",
+    "precio": 250000,
+    "estado": "Disponible",
+    "foto": "fotos/R_2.png",
+    "detalle": "Madera de la buena"
   }
 ]
