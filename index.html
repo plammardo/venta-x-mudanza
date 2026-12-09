@@ -46,7 +46,8 @@ h1{font-size:clamp(20px,8vw,48px);line-height:1.05;margin:0;font-weight:700;whit
 .ph{position:relative;aspect-ratio:4/3;background:var(--line);border:0;padding:0;cursor:zoom-in;display:block;width:100%}
 .ph img{width:100%;height:100%;object-fit:cover;display:block}
 .ph .none{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut);font-size:14px}
-.tagrow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 12px 10px}.nro{font:600 13px Inter,sans-serif;color:var(--mut);white-space:nowrap}
+.tagrow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 12px 10px}.pr{display:flex;align-items:center;gap:8px}.wai{display:grid;place-items:center;width:40px;height:40px;margin-right:-6px;color:#25d366;border-radius:50%}.wai:hover{background:#25d36622}.wai:focus-visible{outline:3px solid var(--tag)}
+.nro{font:600 13px Inter,sans-serif;color:var(--mut);white-space:nowrap}
 .price{position:relative;background:var(--tag);color:var(--tagink);font-weight:700;font-size:19px;padding:6px 12px 6px 22px;border-radius:4px 8px 8px 4px;white-space:nowrap;clip-path:polygon(12px 0,100% 0,100% 100%,12px 100%,0 50%);box-shadow:0 2px 6px #0003;transform:rotate(2deg)}
 .price::before{content:"";position:absolute;left:8px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:var(--card)}
 .sold .ph img{filter:grayscale(1) contrast(.9);opacity:.6}
@@ -116,10 +117,11 @@ function render(){
   const groups=(cat==='Todos'?cs:[cat]).map(c=>[c,show.filter(i=>i.rubro===c)]).filter(g=>g[1].length);
   $('#main').innerHTML=groups.map(([c,l])=>`<section class="sec"><h2>${esc(c)} <small>${l.length}</small></h2><div class="grid">${l.map(card).join('')}</div></section>`).join('');
 }
+const waLink=i=>'https://wa.me/5491122472686?text='+encodeURIComponent(`Hola Pablo, me interesa el artículo Nº ${i.n} (${i.nombre}) de tu venta por mudanza.`);
 function card(i){
   const s=sold(i),u=src(i);
   return `<article class="card ${s?'sold':''}">
-  <div class="tagrow"><span class="nro">Nº ${esc(i.n)}</span><span class="price">${esc(fmt(i.precio))}</span></div>
+  <div class="tagrow"><span class="nro">Nº ${esc(i.n)}</span><span class="pr"><span class="price">${esc(fmt(i.precio))}</span>${s?'':`<a class="wai" href="${esc(waLink(i))}" target="_blank" rel="noopener" aria-label="Consultar por WhatsApp el artículo Nº ${esc(i.n)}"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg></a>`}</span></div>
   <button class="ph" type="button" data-z="${esc(u)}" data-n="${esc(i.nombre)}" aria-label="Ver foto de ${esc(i.nombre)}">${u?`<img src="${esc(u)}" alt="${esc(i.nombre)}" loading="lazy">`:'<span class="none">Sin foto</span>'}${s?'<span class="stamp">Tengo nuevo dueño</span>':''}</button>
   <div class="body"><div class="name">${esc(i.nombre)}</div>${i.detalle?`<div class="desc">${esc(i.detalle)}</div>`:''}<div class="st">${s?'Vendido':'Disponible'}</div></div></article>`;
 }
