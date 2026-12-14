@@ -1,9 +1,9 @@
 [
   {
     "nro": 1,
-    "nombre": "Lámpara marron",
+    "nombre": "Lámpara colgante",
     "rubro": "Luminarias",
-    "precio": 40000,
+    "precio": 60000,
     "estado": "Disponible",
     "foto": "fotos/R_1.png"
   },
@@ -13,21 +13,12 @@
     "precio": 250000,
     "estado": "Disponible",
     "foto": "fotos/R_2.png",
-    "detalle": "Madera de la buena"
+    "detalle": "Medidas: 1 x 1 x 65 cm (alto)"
   },
   {
-    "nombre": "Escritorio",
-    "rubro": "Muebles",
-    "precio": 70000,
-    "estado": "Disponible",
-    "foto": "fotos/R_7.png",
-    "detalle": "de Roble"
-  },
-  {
-    "nombre": "Mueble de baño",
-    "rubro": "Baño",
-    "precio": 45000,
-    "estado": "Disponible",
-    "foto": "fotos/R_10.png"
+    "nombre": "Lámpara galponera",
+    "rubro": "Luminarias",
+    "precio": 24996,
+    "estado": "Disponible"
   }
 ]
