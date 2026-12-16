@@ -34,8 +34,15 @@ content:
         options:
           values: [Disponible, Vendido]
       - name: foto
-        label: Foto
+        label: Foto principal (con el precio)
         type: image
+      - name: mas_fotos
+        label: Más fotos (hasta 2)
+        type: image
+        description: Opcional. Se ven deslizando la foto principal.
+        options:
+          multiple:
+            max: 2
       - name: detalle
         label: Detalle (opcional)
         type: string

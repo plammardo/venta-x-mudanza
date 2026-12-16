@@ -50,10 +50,21 @@ h1{font-size:clamp(20px,8vw,48px);line-height:1.05;margin:0;font-weight:700;whit
 .nro{font:600 13px Inter,sans-serif;color:var(--mut);white-space:nowrap}
 .price{position:relative;background:var(--tag);color:var(--tagink);font-weight:700;font-size:19px;padding:6px 12px 6px 22px;border-radius:4px 8px 8px 4px;white-space:nowrap;clip-path:polygon(12px 0,100% 0,100% 100%,12px 100%,0 50%);box-shadow:0 2px 6px #0003;transform:rotate(2deg)}
 .price::before{content:"";position:absolute;left:8px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:var(--card)}
-.sold .ph img{filter:grayscale(1) contrast(.9);opacity:.6}
+.sold .phw img{filter:grayscale(1) contrast(.9);opacity:.6}
 .sold .price{background:#bdbdb8;text-decoration:line-through}
 .stamp{position:absolute;left:-15%;right:-15%;top:50%;transform:translateY(-50%) rotate(-14deg);background:var(--red);color:#fff;font:700 clamp(18px,5.5vw,24px) Rubik,sans-serif;text-align:center;padding:8px 0;box-shadow:0 3px 10px #0005;pointer-events:none;white-space:nowrap}
 .ph{overflow:hidden}
+.phw{position:relative;aspect-ratio:4/3;background:var(--line);overflow:hidden}
+.sc{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}.sc::-webkit-scrollbar{display:none}
+.sc .ph{flex:0 0 100%;height:100%;aspect-ratio:auto;scroll-snap-align:start}
+.phw>.ph{height:100%}
+.ar{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;border:0;background:#000000a0;color:#fff;font:700 22px/1 Inter,sans-serif;cursor:pointer;display:grid;place-items:center;padding:0 0 3px;z-index:2}
+.ar.l{left:8px}.ar.r{right:8px}
+.dots{position:absolute;bottom:8px;left:0;right:0;display:flex;justify-content:center;gap:6px;pointer-events:none;z-index:2}
+.dots span{width:8px;height:8px;border-radius:50%;background:#ffffff90;box-shadow:0 0 3px #0008}.dots span.on{background:#fff}
+.stamp{z-index:3}
+@media(hover:none){.ar{display:none}}
+
 .body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
 .name{font-weight:600;font-size:17px;line-height:1.3}
 .desc{color:var(--mut);font-size:15px}
@@ -103,7 +114,8 @@ const fmt=n=>'$ '+Number(n||0).toLocaleString('es-AR');
 let items=[],cat='Todos',onlyAv=false;
 onlyAv=true;try{onlyAv=localStorage.getItem('va_only2')!=='0'}catch(e){}
 const sold=i=>String(i.estado||'').toLowerCase()==='vendido';
-const src=i=>{const f=String(i.foto||'').replace(/^\/+/,'');return f&&!/^[a-z]+:/i.test(f)?f.split('/').map(encodeURIComponent).join('/'):(/^https:\/\//.test(f)?f:'')};
+const url=f=>{f=String(f||'').replace(/^\/+/,'');return f&&!/^[a-z]+:/i.test(f)?f.split('/').map(encodeURIComponent).join('/'):(/^https:\/\//.test(f)?f:'')};
+const pics=i=>[i.foto,...(Array.isArray(i.mas_fotos)?i.mas_fotos:[i.mas_fotos])].map(url).filter(Boolean).filter((v,k,a)=>a.indexOf(v)===k).slice(0,3);
 function cats(){const s=[...new Set(items.map(i=>i.rubro).filter(Boolean))];return s.sort((a,b)=>{const ia=DEF.indexOf(a),ib=DEF.indexOf(b);return (ia<0?99:ia)-(ib<0?99:ib)||a.localeCompare(b,'es')})}
 function render(){
   const cs=cats();if(cat!=='Todos'&&!cs.includes(cat))cat='Todos';
@@ -119,16 +131,19 @@ function render(){
 }
 const waLink=i=>'https://wa.me/5491122472686?text='+encodeURIComponent(`Hola Pablo, me interesa el artículo Nº ${i.n} (${i.nombre}) de tu venta por mudanza.`);
 function card(i){
-  const s=sold(i),u=src(i);
+  const s=sold(i),ps=pics(i),m=ps.length>1;
   return `<article class="card ${s?'sold':''}">
   <div class="tagrow"><span class="nro">Nº ${esc(i.n)}</span><span class="pr"><span class="price">${esc(fmt(i.precio))}</span>${s?'':`<a class="wai" href="${esc(waLink(i))}" target="_blank" rel="noopener" aria-label="Consultar por WhatsApp el artículo Nº ${esc(i.n)}"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg></a>`}</span></div>
-  <button class="ph" type="button" data-z="${esc(u)}" data-n="${esc(i.nombre)}" aria-label="Ver foto de ${esc(i.nombre)}">${u?`<img src="${esc(u)}" alt="${esc(i.nombre)}" loading="lazy">`:'<span class="none">Sin foto</span>'}${s?'<span class="stamp">Tengo nuevo dueño</span>':''}</button>
+  <div class="phw">${ps.length?`<div class="sc" tabindex="${m?0:-1}" aria-label="Fotos de ${esc(i.nombre)}">${ps.map((u,k)=>`<button class="ph" type="button" data-z="${esc(u)}" data-n="${esc(i.nombre)}" aria-label="Ver foto ${k+1} de ${esc(i.nombre)}"><img src="${esc(u)}" alt="${esc(i.nombre)}${m?` (foto ${k+1})`:''}" loading="lazy"></button>`).join('')}</div>`:'<div class="ph"><span class="none">Sin foto</span></div>'}${m?`<button class="ar l" type="button" data-mv="-1" aria-label="Foto anterior">‹</button><button class="ar r" type="button" data-mv="1" aria-label="Foto siguiente">›</button><div class="dots">${ps.map((_,k)=>`<span class="${k?'':'on'}"></span>`).join('')}</div>`:''}${s?'<span class="stamp">Tengo nuevo dueño</span>':''}</div>
   <div class="body"><div class="name">${esc(i.nombre)}</div>${i.detalle?`<div class="desc">${esc(i.detalle)}</div>`:''}<div class="st">${s?'Vendido':'Disponible'}</div></div></article>`;
 }
 document.addEventListener('click',e=>{
   const c=e.target.closest('[data-c]');if(c){cat=c.dataset.c;render();return}
+  const mv=e.target.closest('[data-mv]');if(mv){const sc=mv.parentNode.querySelector('.sc');sc.scrollBy({left:sc.clientWidth*Number(mv.dataset.mv),behavior:'smooth'});return}
   const z=e.target.closest('[data-z]');if(z&&z.dataset.z){$('#lbi').src=z.dataset.z;$('#lbi').alt=z.dataset.n||'';$('#lb').showModal()}
 });
+document.addEventListener('scroll',e=>{const sc=e.target;if(!sc.classList||!sc.classList.contains('sc'))return;const k=Math.round(sc.scrollLeft/sc.clientWidth);sc.parentNode.querySelectorAll('.dots span').forEach((d,j)=>d.classList.toggle('on',j===k))},true);
+document.addEventListener('keydown',e=>{const sc=e.target.closest&&e.target.closest('.sc');if(sc&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){e.preventDefault();sc.scrollBy({left:sc.clientWidth*(e.key==='ArrowRight'?1:-1),behavior:'smooth'})}});
 document.addEventListener('change',e=>{if(e.target.id==='only'){onlyAv=e.target.checked;try{localStorage.setItem('va_only2',onlyAv?'1':'0')}catch(_){}render()}});
 $('#lbx').onclick=()=>$('#lb').close();
 $('#lb').addEventListener('click',e=>{if(e.target.id==='lb')$('#lb').close()});
