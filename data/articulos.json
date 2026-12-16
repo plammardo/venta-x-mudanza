@@ -3,16 +3,19 @@
     "nro": 1,
     "nombre": "Lámpara colgante",
     "rubro": "Luminarias",
-    "precio": 60000,
+    "precio": 65000,
     "estado": "Disponible",
-    "foto": "fotos/R_1.png"
+    "foto": "fotos/20261215_141026.jpg",
+    "mas_fotos": [
+      "fotos/20261215_141033.jpg",
+      "fotos/20261215_141053.jpg"
+    ]
   },
   {
     "nombre": "Juego de Mesa y Sillas",
     "rubro": "Muebles",
     "precio": 250000,
     "estado": "Disponible",
-    "foto": "fotos/R_2.png",
     "detalle": "Medidas: 1 x 1 x 65 cm (alto)"
   },
   {
