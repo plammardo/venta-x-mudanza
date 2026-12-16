@@ -12,11 +12,16 @@
     ]
   },
   {
+    "nro": 2,
     "nombre": "Juego de Mesa y Sillas",
     "rubro": "Muebles",
     "precio": 250000,
     "estado": "Disponible",
     "foto": "fotos/20261215_142502.jpg",
+    "mas_fotos": [
+      "fotos/20261215_142430.jpg",
+      "fotos/20261215_142757.jpg"
+    ],
     "detalle": "Medidas: 1 x 1 x 65 cm (alto)"
   },
   {
