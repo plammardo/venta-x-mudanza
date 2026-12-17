@@ -143,5 +143,25 @@
       "fotos/20261215_153335.jpg",
       "fotos/20261215_153410.jpg"
     ]
+  },
+  {
+    "nro": 13,
+    "nombre": "Velador de acrílico",
+    "rubro": "Luminarias",
+    "precio": 1,
+    "estado": "Disponible",
+    "foto": "fotos/20261215_151655.jpg",
+    "mas_fotos": [
+      "fotos/20261215_151706.jpg",
+      "fotos/20261215_151718.jpg"
+    ]
+  },
+  {
+    "nro": 14,
+    "nombre": "Velador",
+    "rubro": "Luminarias",
+    "precio": 1,
+    "estado": "Disponible",
+    "foto": "fotos/20260914_193710.jpg"
   }
 ]
