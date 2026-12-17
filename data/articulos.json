@@ -131,5 +131,17 @@
       "fotos/20261215_165003.jpg",
       "fotos/20261215_165218.jpg"
     ]
+  },
+  {
+    "nro": 12,
+    "nombre": "TV LG (no Smart)",
+    "rubro": "Electrodomésticos",
+    "precio": 1,
+    "estado": "Disponible",
+    "foto": "fotos/20261215_153315.jpg",
+    "mas_fotos": [
+      "fotos/20261215_153335.jpg",
+      "fotos/20261215_153410.jpg"
+    ]
   }
 ]
