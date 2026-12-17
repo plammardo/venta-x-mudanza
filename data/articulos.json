@@ -72,5 +72,17 @@
       "fotos/20261215_153653.jpg"
     ],
     "detalle": "Medidas: 109,5 cm largo x 54,5 cm ancho x 40 cm alto"
+  },
+  {
+    "nro": 7,
+    "nombre": "Cama 1 plaza",
+    "rubro": "Muebles",
+    "precio": 1,
+    "estado": "Disponible",
+    "foto": "fotos/20261215_163643.jpg",
+    "mas_fotos": [
+      "fotos/20261215_163604.jpg",
+      "fotos/20261215_163710.jpg"
+    ]
   }
 ]
