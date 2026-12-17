@@ -59,5 +59,18 @@
       "fotos/20261215_152556.jpg"
     ],
     "detalle": "Medidas: 120 cm largo x 49,5 cm ancho x 74,5 cm alto"
+  },
+  {
+    "nro": 6,
+    "nombre": "Mesa ratona de acrílico",
+    "rubro": "Muebles",
+    "precio": 1,
+    "estado": "Disponible",
+    "foto": "fotos/20261215_153521.jpg",
+    "mas_fotos": [
+      "fotos/20261215_153616.jpg",
+      "fotos/20261215_153653.jpg"
+    ],
+    "detalle": "Medidas: 109,5 cm largo x 54,5 cm ancho x 40 cm alto"
   }
 ]
