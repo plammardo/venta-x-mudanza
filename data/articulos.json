@@ -22,12 +22,29 @@
       "fotos/20261215_142430.jpg",
       "fotos/20261215_142757.jpg"
     ],
-    "detalle": "Medidas: 1 x 1 x 65 cm (alto)"
+    "detalle": "Medidas: 1,40 largo x 0,80 ancho x 77,5 alto"
   },
   {
+    "nro": 3,
     "nombre": "Lámpara galponera",
     "rubro": "Luminarias",
     "precio": 25000,
-    "estado": "Disponible"
+    "estado": "Disponible",
+    "foto": "fotos/20261215_141207.jpg",
+    "mas_fotos": [
+      "fotos/20261215_141251.jpg"
+    ]
+  },
+  {
+    "nro": -1,
+    "nombre": "Bicicleta marca Huffy ",
+    "rubro": "Jardín",
+    "precio": 1,
+    "estado": "Disponible",
+    "foto": "fotos/20261112_152532.jpg",
+    "mas_fotos": [
+      "fotos/20261112_152400.jpg",
+      "fotos/20261112_152511.jpg"
+    ]
   }
 ]
