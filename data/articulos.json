@@ -75,9 +75,9 @@
   },
   {
     "nro": 7,
-    "nombre": "Cama 1 plaza",
+    "nombre": "Cama 1 plaza + colchón",
     "rubro": "Muebles",
-    "precio": 1,
+    "precio": 45000,
     "estado": "Disponible",
     "foto": "fotos/20261215_163643.jpg",
     "mas_fotos": [
