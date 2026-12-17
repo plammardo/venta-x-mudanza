@@ -163,5 +163,17 @@
     "precio": 1,
     "estado": "Disponible",
     "foto": "fotos/20260914_193710.jpg"
+  },
+  {
+    "nro": 15,
+    "nombre": "Heladera Samsung ",
+    "rubro": "Electrodomésticos",
+    "precio": 1,
+    "estado": "Vendido",
+    "foto": "fotos/20261215_142124.jpg",
+    "mas_fotos": [
+      "fotos/20261215_142131.jpg",
+      "fotos/20261215_142136.jpg"
+    ]
   }
 ]
