@@ -119,5 +119,17 @@
     "mas_fotos": [
       "fotos/20261215_154244.jpg"
     ]
+  },
+  {
+    "nro": 11,
+    "nombre": "Camilla para masajes (con funda a medida)",
+    "rubro": "Muebles",
+    "precio": 1,
+    "estado": "Disponible",
+    "foto": "fotos/20261215_164322.jpg",
+    "mas_fotos": [
+      "fotos/20261215_165003.jpg",
+      "fotos/20261215_165218.jpg"
+    ]
   }
 ]
