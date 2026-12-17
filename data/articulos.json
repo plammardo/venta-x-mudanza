@@ -84,5 +84,29 @@
       "fotos/20261215_163604.jpg",
       "fotos/20261215_163710.jpg"
     ]
+  },
+  {
+    "nro": 2,
+    "nombre": "Ventilador ",
+    "rubro": "Muebles",
+    "precio": 45000,
+    "estado": "Disponible",
+    "foto": "fotos/20261215_151852.jpg",
+    "mas_fotos": [
+      "fotos/20261215_151859.jpg",
+      "fotos/20261215_151922.jpg"
+    ]
+  },
+  {
+    "nro": 9,
+    "nombre": "Mueble para TV",
+    "rubro": "Muebles",
+    "precio": 50000,
+    "estado": "Disponible",
+    "foto": "fotos/20261215_144418.jpg",
+    "mas_fotos": [
+      "fotos/20261215_144448.jpg",
+      "fotos/20261215_144620.jpg"
+    ]
   }
 ]
