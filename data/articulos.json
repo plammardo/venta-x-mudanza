@@ -108,5 +108,16 @@
       "fotos/20261215_144448.jpg",
       "fotos/20261215_144620.jpg"
     ]
+  },
+  {
+    "nro": 10,
+    "nombre": "Portallaves",
+    "rubro": "Muebles",
+    "precio": 4000,
+    "estado": "Disponible",
+    "foto": "fotos/20261215_154227.jpg",
+    "mas_fotos": [
+      "fotos/20261215_154244.jpg"
+    ]
   }
 ]
